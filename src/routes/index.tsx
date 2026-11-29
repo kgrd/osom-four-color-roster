@@ -46,7 +46,7 @@ const steps = [
   { t: "Sukces", d: "Podsumowanie i raport — razem świętujemy efekty." },
 ];
 const cities = ["Warszawa", "Kraków", "Poznań", "Wrocław", "Katowice", "Trójmiasto", "Kielce", "Łódź"];
-const stats = [["10+", "lat na rynku"], ["2000+", "osób w bazie"], ["16", "województw"], ["24h", "na ofertę"]];
+const stats = [["10+", "lat na rynku"], ["2000+", "osób w bazie"], ["16", "województw"], ["1000+", "zrealizowanych projektów"]];
 
 function Logo({ className = "" }: { className?: string }) {
   return <img src={logo} alt="OSOM Models" className={className} width={354} height={91} />;
@@ -183,7 +183,7 @@ function Index() {
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
               <h2 className="text-4xl font-extrabold md:text-6xl">Zróbmy razem coś <span className="text-gradient-osom">OSOM.</span></h2>
-              <p className="mt-6 text-muted-foreground">Opowiedz nam o swoim wydarzeniu — ofertę przygotujemy w ciągu 24 godzin. Działamy w całej Polsce.</p>
+              <p className="mt-6 text-muted-foreground">Opowiedz nam o swoim wydarzeniu. Działamy w całej Polsce.</p>
               <a href={TEL} className="mt-8 inline-block font-display text-3xl font-extrabold text-osom-cyan md:text-4xl">{PHONE}</a>
             </div>
             {sent ? (
