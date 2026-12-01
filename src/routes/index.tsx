@@ -41,7 +41,7 @@ const services = [
 ];
 const steps = [
   { t: "Kontakt", d: "Napisz lub zadzwoń — powiedz kiedy, gdzie i w jakim celu potrzebujesz personelu." },
-  { t: "Oferta", d: "Wycena, proponowany personel, stroje i koncepcja działań promocyjnych." },
+  { t: "Poznaj naszą propozycję.", d: "Wycena, proponowany personel, stroje i koncepcja działań promocyjnych." },
   { t: "Realizacja", d: "Project Manager czuwa nad akcją i jest z Tobą w stałym kontakcie." },
   { t: "Sukces", d: "Podsumowanie i raport — razem świętujemy efekty." },
 ];
