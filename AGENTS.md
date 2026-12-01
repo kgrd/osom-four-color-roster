@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Reference downloaded client logos through CDN asset JSON pointers rather than external website URLs, so the page remains independent of the source website.

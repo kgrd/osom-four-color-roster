@@ -11,6 +11,18 @@ import g1 from "@/assets/g1.jpg";
 import g2 from "@/assets/g2.jpg";
 import g3 from "@/assets/g3.jpg";
 import g4 from "@/assets/g4.jpg";
+import rossmann from "@/assets/clients/client-01.png.asset.json";
+import expo from "@/assets/clients/client-02.png.asset.json";
+import pko from "@/assets/clients/client-03.png.asset.json";
+import diageo from "@/assets/clients/client-04.png.asset.json";
+import stock from "@/assets/clients/client-05.png.asset.json";
+import pgnig from "@/assets/clients/client-06.png.asset.json";
+import zwieger from "@/assets/clients/client-07.png.asset.json";
+import lovea from "@/assets/clients/client-08.png.asset.json";
+import ixodes from "@/assets/clients/client-09.png.asset.json";
+import jbl from "@/assets/clients/client-10.png.asset.json";
+import testa from "@/assets/clients/client-11.png.asset.json";
+import militaria from "@/assets/clients/client-12.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,6 +59,20 @@ const steps = [
 ];
 const cities = ["Warszawa", "Kraków", "Poznań", "Wrocław", "Katowice", "Trójmiasto", "Kielce", "Łódź"];
 const stats = [["10+", "lat na rynku"], ["2000+", "osób w bazie"], ["16", "województw"], ["1000+", "zrealizowanych projektów"]];
+const clients = [
+  { name: "Rossmann", asset: rossmann },
+  { name: "EXPO XXI Warszawa", asset: expo },
+  { name: "PKO Bank Polski", asset: pko },
+  { name: "Diageo", asset: diageo },
+  { name: "Stock Polska", asset: stock },
+  { name: "PGNiG", asset: pgnig },
+  { name: "Zwieger", asset: zwieger },
+  { name: "Lovea", asset: lovea },
+  { name: "Ixodes", asset: ixodes },
+  { name: "JBL", asset: jbl },
+  { name: "Testa Communications", asset: testa },
+  { name: "Militaria.pl", asset: militaria },
+];
 
 function Logo({ className = "" }: { className?: string }) {
   return <img src={logo} alt="OSOM Models" className={className} width={354} height={91} />;
@@ -64,6 +90,7 @@ function Index() {
             <a href="#uslugi" className="hover:text-foreground">Usługi</a>
             <a href="#proces" className="hover:text-foreground">Współpraca</a>
             <a href="#galeria" className="hover:text-foreground">Realizacje</a>
+            <a href="#klienci" className="hover:text-foreground">Klienci</a>
             <a href="#kontakt" className="hover:text-foreground">Kontakt</a>
           </nav>
           <a href={TEL} className="rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition hover:scale-105">
@@ -167,12 +194,26 @@ function Index() {
 
       {/* GALLERY */}
       <section id="galeria" className="mx-auto max-w-7xl px-5 py-16">
-        <h2 className="mb-12 text-4xl font-extrabold md:text-6xl">Mniej słów. Więcej dobrej energii.</h2>
+        <h2 className="mb-12 text-4xl font-extrabold md:text-6xl"><span className="text-gradient-osom">Mniej słów. Więcej dobrej energii.</span></h2>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:grid-rows-2">
           <img src={g4} alt="Hostessy Warszawa" loading="lazy" className="col-span-2 row-span-2 h-full w-full rounded-3xl object-cover" />
           <img src={g2} alt="Hostessy Kraków" loading="lazy" className="aspect-square h-full w-full rounded-3xl object-cover" />
           <img src={s5} alt="Targi" loading="lazy" className="aspect-square h-full w-full rounded-3xl object-cover" />
           <img src={s4} alt="Event promocyjny" loading="lazy" className="col-span-2 aspect-[2/1] h-full w-full rounded-3xl object-cover" />
+        </div>
+      </section>
+
+      {/* CLIENTS */}
+      <section id="klienci" aria-labelledby="clients-heading" className="border-y border-border px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="clients-heading" className="mb-12 text-4xl font-extrabold md:text-6xl">Zaufali nam</h2>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:gap-x-12 md:gap-y-14 lg:grid-cols-6">
+            {clients.map((client) => (
+              <div key={client.name} className="flex h-28 items-center justify-center md:h-32">
+                <img src={client.asset.url} alt={client.name} loading="lazy" className="max-h-full w-full max-w-40 object-contain" />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
