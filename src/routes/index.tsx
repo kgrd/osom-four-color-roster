@@ -167,7 +167,7 @@ function Index() {
 
       {/* GALLERY */}
       <section id="galeria" className="mx-auto max-w-7xl px-5 py-16">
-        <h2 className="mb-12 text-4xl font-extrabold md:text-6xl">Realizacje</h2>
+        <h2 className="mb-12 text-4xl font-extrabold md:text-6xl">Mniej słów. Więcej dobrej energii.</h2>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:grid-rows-2">
           <img src={g4} alt="Hostessy Warszawa" loading="lazy" className="col-span-2 row-span-2 h-full w-full rounded-3xl object-cover" />
           <img src={g2} alt="Hostessy Kraków" loading="lazy" className="aspect-square h-full w-full rounded-3xl object-cover" />
