@@ -40,9 +40,9 @@ const services = [
   { t: "Branding", d: "Stroje dla personelu, gadżety promocyjne i nietypowe materiały POS projektowane indywidualnie.", img: s6 },
 ];
 const steps = [
-  { t: "Kontakt", d: "Napisz lub zadzwoń — powiedz kiedy, gdzie i w jakim celu potrzebujesz personelu." },
-  { t: "Poznaj naszą propozycję.", d: "Przygotujemy ofertę, dobierzemy personel i doradzimy w kwestii koncepcji oraz strojów." },
-  { t: "Realizacja", d: "Project Manager czuwa nad akcją i jest z Tobą w stałym kontakcie." },
+  { t: "Pomysł", d: "Opowiedz nam o pomyśle. Kiedy, gdzie i jaki efekt chcesz osiągnąć? Wspólnie określimy potrzeby Twojego wydarzenia." },
+  { t: "Propozycja", d: "Przygotujemy ofertę, dobierzemy personel i doradzimy w kwestii koncepcji oraz strojów." },
+  { t: "Realizacja", d: "Zajmiemy się zespołem i koordynacją. Pozostajemy w kontakcie na każdym etapie." },
   { t: "Efekty", d: "Podsumowanie i raport — razem świętujemy efekty." },
 ];
 const cities = ["Warszawa", "Kraków", "Poznań", "Wrocław", "Katowice", "Trójmiasto", "Kielce", "Łódź"];
