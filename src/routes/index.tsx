@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { contactSchema, sendContact } from "@/lib/contact.functions";
 import logo from "@/assets/logo.png";
 import s1 from "@/assets/s1.jpg";
 import s2 from "@/assets/s2.jpg";
@@ -80,6 +82,33 @@ function Logo({ className = "" }: { className?: string }) {
 
 function Index() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const send = useServerFn(sendContact);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError(null);
+    const fd = new FormData(e.currentTarget);
+    const parsed = contactSchema.safeParse(Object.fromEntries(fd));
+    if (!parsed.success) {
+      const fe: Record<string, string> = {};
+      for (const i of parsed.error.issues) { const k = String(i.path[0]); if (!fe[k]) fe[k] = i.message; }
+      setFieldErrors(fe);
+      return;
+    }
+    setFieldErrors({});
+    setSending(true);
+    try {
+      const r = await send({ data: parsed.data });
+      if (r.ok) setSent(true); else setError(r.error);
+    } catch {
+      setError("Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń: 501 420 220.");
+    } finally {
+      setSending(false);
+    }
+  }
   return (
     <div className="min-h-screen overflow-x-hidden">
       {/* NAV */}
@@ -232,12 +261,19 @@ function Index() {
                 <p className="font-display text-2xl">Dziękujemy! Odezwiemy się wkrótce.</p>
               </div>
             ) : (
-              <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-                {[["Imię i nazwisko / firma", "text"], ["E-mail", "email"], ["Telefon", "tel"]].map(([l, t]) => (
-                  <input key={l} required type={t} placeholder={l} className="rounded-2xl border border-input bg-background px-5 py-4 outline-none focus:border-ring" />
+              <form className="grid gap-4" noValidate onSubmit={onSubmit}>
+                {([["name", "Imię i nazwisko / firma", "text"], ["email", "E-mail", "email"], ["phone", "Telefon", "tel"]] as const).map(([n, l, t]) => (
+                  <div key={n} className="grid gap-1">
+                    <input name={n} required type={t} placeholder={l} aria-invalid={!!fieldErrors[n]} className="rounded-2xl border border-input bg-background px-5 py-4 outline-none focus:border-ring aria-[invalid=true]:border-destructive" />
+                    {fieldErrors[n] && <p className="px-2 text-sm text-destructive">{fieldErrors[n]}</p>}
+                  </div>
                 ))}
-                <textarea required rows={4} placeholder="Termin, miasto, rodzaj wydarzenia, liczba osób" className="rounded-2xl border border-input bg-background px-5 py-4 outline-none focus:border-ring" />
-                <button className="rounded-full bg-gradient-osom px-7 py-4 font-bold text-primary-foreground transition hover:scale-[1.02]">Wyślij zapytanie</button>
+                <div className="grid gap-1">
+                  <textarea name="message" required rows={4} placeholder="Termin, miasto, rodzaj wydarzenia, liczba osób" aria-invalid={!!fieldErrors["message"]} className="rounded-2xl border border-input bg-background px-5 py-4 outline-none focus:border-ring aria-[invalid=true]:border-destructive" />
+                  {fieldErrors["message"] && <p className="px-2 text-sm text-destructive">{fieldErrors["message"]}</p>}
+                </div>
+                {error && <p role="alert" className="rounded-2xl border border-destructive px-5 py-3 text-sm text-destructive">{error}</p>}
+                <button disabled={sending} className="rounded-full bg-gradient-osom px-7 py-4 font-bold text-primary-foreground transition hover:scale-[1.02] disabled:opacity-60">{sending ? "Wysyłanie…" : "Wyślij zapytanie"}</button>
               </form>
             )}
           </div>
