@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Reference downloaded client logos through CDN asset JSON pointers rather than external website URLs, so the page remains independent of the source website.
+- Store client logos and other images as real files in the repository (src/assets) and import them directly. Do not use `.asset.json` pointers or `/__l5e/` URLs, because the site is also hosted outside Lovable.

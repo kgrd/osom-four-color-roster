@@ -13,18 +13,18 @@ import g1 from "@/assets/g1.jpg";
 import g2 from "@/assets/g2.jpg";
 import g3 from "@/assets/g3.jpg";
 import g4 from "@/assets/g4.jpg";
-import rossmann from "@/assets/clients/client-01.png.asset.json";
-import expo from "@/assets/clients/client-02.png.asset.json";
-import pko from "@/assets/clients/client-03.png.asset.json";
-import diageo from "@/assets/clients/client-04.png.asset.json";
-import stock from "@/assets/clients/client-05.png.asset.json";
-import pgnig from "@/assets/clients/client-06.png.asset.json";
-import zwieger from "@/assets/clients/client-07.png.asset.json";
-import lovea from "@/assets/clients/client-08.png.asset.json";
-import ixodes from "@/assets/clients/client-09.png.asset.json";
-import jbl from "@/assets/clients/client-10.png.asset.json";
-import testa from "@/assets/clients/client-11.png.asset.json";
-import militaria from "@/assets/clients/client-12.png.asset.json";
+import rossmann from "@/assets/clients/client-01.png";
+import expo from "@/assets/clients/client-02.png";
+import pko from "@/assets/clients/client-03.png";
+import diageo from "@/assets/clients/client-04.png";
+import stock from "@/assets/clients/client-05.png";
+import pgnig from "@/assets/clients/client-06.png";
+import zwieger from "@/assets/clients/client-07.png";
+import lovea from "@/assets/clients/client-08.png";
+import ixodes from "@/assets/clients/client-09.png";
+import jbl from "@/assets/clients/client-10.png";
+import testa from "@/assets/clients/client-11.png";
+import militaria from "@/assets/clients/client-12.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -239,7 +239,7 @@ function Index() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:gap-x-12 md:gap-y-14 lg:grid-cols-6">
             {clients.map((client) => (
               <div key={client.name} className="flex h-28 items-center justify-center md:h-32">
-                <img src={client.asset.url} alt={client.name} loading="lazy" className="max-h-full w-full max-w-40 object-contain" />
+                <img src={client.asset} alt={client.name} loading="lazy" className="max-h-full w-full max-w-40 object-contain" />
               </div>
             ))}
           </div>
